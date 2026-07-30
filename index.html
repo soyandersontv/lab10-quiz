@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz 10X Builders — Descubre tu ruta · LAB10</title>
+  <meta name="description" content="Descubre en 2 minutos si el track No Code o Code es para ti." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,100..900;1,100..900&family=PT+Mono&display=swap" rel="stylesheet" />
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','928242186771199');
+    fbq('track','PageView');
+  </script>
+  <style>
+    :root {
+      --lav: #A9A0EC;
+      --lav-light: #C8BAF6;
+      --yellow: #F7FF88;
+      --bg: #171719;
+      --surface: #1E1E21;
+      --border: rgba(255,255,255,0.08);
+      --white: #fff;
+      --muted: rgba(255,255,255,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: "Albert Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ── */
+    .shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+    }
+    .topbar-dot { width: 8px; height: 8px; background: var(--lav); border-radius: 50%; }
+    .topbar-right { font-size: 12px; color: var(--muted); font-family: "PT Mono", monospace; }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--lav), var(--lav-light));
+      transition: width 0.4s cubic-bezier(.4,0,.2,1);
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* ── Main content ── */
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* ── Phase: register ── */
+    .reg-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lav);
+      margin-bottom: 10px;
+    }
+    .reg-title {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .reg-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 8px;
+    }
+    .field input {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus {
+      border-color: rgba(169,160,236,0.6);
+      box-shadow: 0 0 0 4px rgba(169,160,236,0.12);
+    }
+    .field input::placeholder { color: rgba(255,255,255,0.2); }
+    .field-row { display: grid; grid-template-columns: 100px 1fr; gap: 10px; }
+    .error-msg {
+      font-size: 13px;
+      color: #f87171;
+      margin-top: -10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      width: 100%;
+      padding: 16px;
+      background: var(--lav-light);
+      color: #000;
+      font-weight: 800;
+      font-size: 15px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { background: var(--lav); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ── Phase: quiz ── */
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .q-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--lav);
+      font-family: "PT Mono", monospace;
+      text-transform: uppercase;
+    }
+    .q-fraction {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: "PT Mono", monospace;
+    }
+    .q-text {
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 28px;
+    }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      user-select: none;
+    }
+    .option:hover {
+      border-color: rgba(169,160,236,0.4);
+      background: rgba(169,160,236,0.06);
+    }
+    .option.selected {
+      border-color: var(--lav);
+      background: rgba(169,160,236,0.12);
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: "PT Mono", monospace;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .option.selected .option-letter {
+      background: var(--lav);
+      border-color: var(--lav);
+      color: #000;
+    }
+    .option-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.4;
+    }
+    .q-next {
+      margin-top: 24px;
+    }
+
+    /* ── Q6 Feedback Overlay ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .overlay.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .feedback-card {
+      background: #1E1E21;
+      border: 1px solid rgba(169,160,236,0.3);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+    .overlay.show .feedback-card {
+      transform: scale(1) translateY(0);
+    }
+    .feedback-emoji {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: block;
+      animation: pop 0.4s cubic-bezier(.34,1.56,.64,1) 0.2s both;
+    }
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+    .feedback-headline {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .feedback-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    .feedback-tag {
+      display: inline-block;
+      background: rgba(169,160,236,0.15);
+      border: 1px solid rgba(169,160,236,0.3);
+      color: var(--lav-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 24px;
+    }
+
+    /* ── Phase: loading ── */
+    .loading-phase {
+      text-align: center;
+    }
+    .spinner-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid rgba(169,160,236,0.2);
+      border-top-color: var(--lav);
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 24px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .loading-sub {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 0 auto 32px;
+    }
+    .loading-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .loading-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .loading-step.active {
+      opacity: 1;
+      transform: translateX(0);
+      color: rgba(255,255,255,0.8);
+    }
+    .step-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lav);
+      flex-shrink: 0;
+    }
+
+    /* ── Phase: result ── */
+    .result-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .result-profile-name {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .result-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .result-score-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      max-width: 180px;
+      overflow: hidden;
+    }
+    .result-score-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 1s cubic-bezier(.4,0,.2,1) 0.3s;
+    }
+    .result-score-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      font-family: "PT Mono", monospace;
+    }
+    .result-desc {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.65;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .result-route {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      margin-bottom: 28px;
+    }
+    .result-route-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .result-route-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .result-route-name {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .result-cta-section {
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .result-cta-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .btn-cta {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      background: var(--lav-light);
+      color: #000;
+      font-weight: 800;
+      font-size: 15px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.15s;
+      margin-bottom: 10px;
+    }
+    .btn-cta:hover { background: var(--lav); }
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+      font-size: 13px;
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      text-align: center;
+      transition: border-color 0.15s;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.7); }
+
+    /* ── Transitions ── */
+    .phase { display: none; }
+    .phase.active { display: block; }
+    .slide-in { animation: slideIn 0.35s cubic-bezier(.4,0,.2,1) both; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .slide-out { animation: slideOut 0.25s cubic-bezier(.4,0,.2,1) both; }
+    @keyframes slideOut {
+      from { opacity: 1; transform: translateX(0); }
+      to { opacity: 0; transform: translateX(-24px); }
+    }
+    .fade-in { animation: fadeIn 0.4s ease both; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ── Mobile ── */
+    @media (max-width: 520px) {
+      .card { padding: 32px 24px; border-radius: 20px; }
+      .feedback-card { padding: 36px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-logo">
+      <span class="topbar-dot"></span>
+      LAB10 · Quiz 10X Builders
+    </div>
+    <div class="topbar-right" id="topbar-right">2 min · 12 preguntas</div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-wrap" id="progress-wrap" style="display:none;">
+    <div class="progress-fill" id="progress-fill" style="width:0%;"></div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div style="width:100%; max-width:560px;">
+
+      <!-- PHASE: register -->
+      <div class="phase active card" id="phase-register">
+        <div class="reg-eyebrow">Diagnóstico de ruta</div>
+        <h1 class="reg-title">Descubre tu ruta<br/><span style="color:var(--lav-light);">en 10X Builders</span></h1>
+        <p class="reg-sub">12 preguntas. 2 minutos. Te decimos si el track <strong style="color:#fff;">No-Code</strong> o <strong style="color:#fff;">Code</strong> es para ti — y qué tan lejos puedes llegar.</p>
+
+        <div class="field">
+          <label for="r-name">Nombre completo</label>
+          <input id="r-name" type="text" placeholder="Jane Doe" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="r-email">Correo electrónico</label>
+          <input id="r-email" type="email" placeholder="tu@empresa.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label>WhatsApp</label>
+          <div class="field-row">
+            <input id="r-code" type="text" placeholder="+57" />
+            <input id="r-phone" type="tel" placeholder="300 000 0000" />
+          </div>
+        </div>
+        <div class="error-msg" id="reg-error">Completa todos los campos para continuar.</div>
+
+        <button class="btn-primary" onclick="startQuiz()">
+          Empezar quiz →
+        </button>
+        <p style="text-align:center; font-size:12px; color:var(--muted); margin-top:14px;">Sin spam · Solo para enviarte tu resultado</p>
+      </div>
+
+      <!-- PHASE: quiz -->
+      <div class="phase card" id="phase-quiz">
+        <div class="q-meta">
+          <span class="q-num" id="q-label">PREGUNTA 1</span>
+          <span class="q-fraction" id="q-fraction">1 / 12</span>
+        </div>
+        <div class="q-text" id="q-text"></div>
+        <div class="options" id="q-options"></div>
+        <div class="q-next">
+          <button class="btn-primary" id="btn-next" disabled onclick="nextQuestion()">
+            Continuar →
+          </button>
+        </div>
+      </div>
+
+      <!-- PHASE: loading -->
+      <div class="phase card" id="phase-loading">
+        <div class="loading-phase">
+          <div class="spinner-ring"></div>
+          <div class="loading-title">Analizando tus respuestas...</div>
+          <p class="loading-sub">Estamos procesando tus respuestas para darte la mejor ruta de aprendizaje personalizada para ti.</p>
+          <div class="loading-steps">
+            <div class="loading-step" id="ls-1"><div class="step-dot"></div>Evaluando nivel de madurez en IA</div>
+            <div class="loading-step" id="ls-2"><div class="step-dot"></div>Analizando capacidad de construcción</div>
+            <div class="loading-step" id="ls-3"><div class="step-dot"></div>Calculando orientación a negocio</div>
+            <div class="loading-step" id="ls-4"><div class="step-dot"></div>Determinando tu ruta óptima</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE: result -->
+      <div class="phase card" id="phase-result">
+        <div class="result-eyebrow">Tu diagnóstico · LAB10</div>
+        <div class="result-profile-name" id="r-profile-name"></div>
+        <div class="result-score-row">
+          <div class="result-score-bar-wrap">
+            <div class="result-score-bar" id="r-score-bar" style="width:0%;"></div>
+          </div>
+          <div class="result-score-num" id="r-score-num"></div>
+        </div>
+        <div class="result-desc" id="r-desc"></div>
+        <div class="result-route" id="r-route">
+          <div class="result-route-icon" id="r-route-icon"></div>
+          <div>
+            <div class="result-route-label">Ruta recomendada</div>
+            <div class="result-route-name" id="r-route-name"></div>
+          </div>
+        </div>
+        <div class="result-cta-section">
+          <div class="result-cta-label">¿Listo para empezar? La próxima cohorte arranca pronto.</div>
+          <a href="https://lab10.ai/builders" class="btn-cta" id="r-cta-btn">Reservar mi cupo en 10X Builders →</a>
+          <button class="btn-secondary" onclick="restartQuiz()">Repetir el quiz</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Q6 Feedback Overlay -->
+<div class="overlay" id="overlay-q6">
+  <div class="feedback-card">
+    <span class="feedback-emoji" id="fb-emoji"></span>
+    <div class="feedback-tag" id="fb-tag"></div>
+    <div class="feedback-headline" id="fb-headline"></div>
+    <p class="feedback-sub" id="fb-sub"></p>
+    <button class="btn-primary" onclick="closeQ6Feedback()" style="max-width:260px; margin:0 auto;">
+      Continuar →
+    </button>
+  </div>
+</div>
+
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=928242186771199&ev=PageView&noscript=1"/></noscript>
+
+<script>
+  // ── Data ──────────────────────────────────────────────────────────────
+  const QUESTIONS = [
+    {
+      text: 'Hoy utilizas IA principalmente para...',
+      options: ['Buscar información', 'Escribir textos', 'Automatizar parte de mi trabajo', 'Construir productos o sistemas'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: 'Cuando piensas en IA, tu mayor objetivo es...',
+      options: ['Entender cómo funciona', 'Ahorrar tiempo', 'Automatizar procesos', 'Crear soluciones'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: '¿Qué tan seguido utilizas herramientas como ChatGPT, Claude o Gemini?',
+      options: ['Nunca', 'Una vez por semana', 'Todos los días', 'Varias veces al día'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: '¿Has construido alguna vez algo con IA?',
+      options: ['Nunca', 'Solo prompts', 'Algún GPT o automatización', 'Aplicaciones completas'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: 'Cuando tienes una idea, normalmente...',
+      options: ['No sé por dónde empezar', 'Busco información', 'Hago un prototipo', 'La convierto en producto'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: '¿Qué herramientas conoces?',
+      options: ['Solo ChatGPT', 'ChatGPT y Claude', 'Lovable / Bolt', 'n8n, APIs, Supabase, MCP, etc.'],
+      scores: [0, 1, 2, 3],
+      isQ6: true,
+    },
+    {
+      text: '¿Qué tan cómodo te sientes programando?',
+      options: ['Nada cómodo', 'Poco — copio y pego código', 'Intermedio — entiendo la lógica', 'Avanzado — escribo código propio'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: '¿Qué quieres lograr en los próximos 6 meses?',
+      options: ['Aprender IA', 'Ahorrar tiempo con IA', 'Construir herramientas con IA', 'Lanzar un producto con IA'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: '¿Cuál es tu mayor obstáculo hoy?',
+      options: ['No sé qué aprender', 'No tengo tiempo', 'No sé construir', 'No sé cómo escalar'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: 'Hoy eres...',
+      options: ['Estudiante', 'Profesional en empresa', 'Founder / emprendedor', 'Ejecutivo o líder de equipo'],
+      scores: [0, 1, 3, 2],
+    },
+    {
+      text: 'Si tuvieras un mentor de IA, esperarías...',
+      options: ['Aprender los conceptos básicos', 'Usarla mejor en mi trabajo', 'Construir proyectos reales', 'Escalar productos con IA'],
+      scores: [0, 1, 2, 3],
+    },
+    {
+      text: '¿Cuál describe mejor tu situación actual?',
+      options: ['Estoy empezando desde cero', 'Ya uso IA pero no construyo', 'Quiero construir con IA', 'Quiero liderar iniciativas con IA'],
+      scores: [0, 1, 2, 3],
+      isLast: true,
+    },
+  ];
+
+  const Q6_FEEDBACK = [
+    {
+      emoji: '👋',
+      tag: 'Buen comienzo',
+      headline: '¡Empezaste bien!',
+      sub: 'ChatGPT es la puerta de entrada de millones de builders. En el programa conocerás más de 10 herramientas que van a multiplicar lo que puedes construir.',
+      color: 'rgba(169,160,236,0.15)',
+    },
+    {
+      emoji: '👀',
+      tag: 'Buen ojo',
+      headline: 'Ya piensas como un builder',
+      sub: 'Usar varios modelos te pone por delante del 90% de las personas. El programa te da la estructura para ir mucho más lejos.',
+      color: 'rgba(169,160,236,0.2)',
+    },
+    {
+      emoji: '🔥',
+      tag: 'Muy bien',
+      headline: '¡Ya estás construyendo!',
+      sub: 'Lovable y Bolt son herramientas de los builders más productivos de LATAM. El programa te da la metodología para construir más rápido y con más impacto.',
+      color: 'rgba(247,255,136,0.1)',
+    },
+    {
+      emoji: '🚀',
+      tag: 'Builder avanzado',
+      headline: '¡Impresionante stack!',
+      sub: 'Conoces el stack de los builders más avanzados de LATAM. El track Code fue diseñado exactamente para alguien con tu nivel — arquitecturas, agentes y producción.',
+      color: 'rgba(74,222,128,0.1)',
+    },
+  ];
+
+  const PROFILES = [
+    {
+      name: 'Explorador de IA',
+      range: [0, 25],
+      desc: 'Estás al inicio del camino. Tienes curiosidad por la IA pero aún no la estás aprovechando al máximo. El programa te da la base y la práctica para construir desde el día 1.',
+      route: 'No-Code',
+      routeIcon: '⚡',
+      routeBg: 'rgba(169,160,236,0.12)',
+      routeBorder: 'rgba(169,160,236,0.25)',
+      barColor: '#A9A0EC',
+      cta: 'Quiero entrar al track No-Code →',
+    },
+    {
+      name: 'Operador de IA',
+      range: [26, 50],
+      desc: 'Ya usas IA para ser más productivo, pero todavía no construyes soluciones propias. Estás a un paso de pasar de consumidor a constructor.',
+      route: 'No-Code',
+      routeIcon: '⚡',
+      routeBg: 'rgba(169,160,236,0.12)',
+      routeBorder: 'rgba(169,160,236,0.25)',
+      barColor: '#A9A0EC',
+      cta: 'Quiero entrar al track No-Code →',
+    },
+    {
+      name: 'Builder en Crecimiento',
+      range: [51, 75],
+      desc: 'Ya desarrollas prototipos y sabes cómo empezar. Necesitas metodología, comunidad y proyectos reales para acelerar. Puedes ir a No-Code avanzado o hacer la transición a Code.',
+      route: 'No-Code avanzado · evaluación para Code',
+      routeIcon: '🛠',
+      routeBg: 'rgba(247,255,136,0.08)',
+      routeBorder: 'rgba(247,255,136,0.2)',
+      barColor: '#F7FF88',
+      cta: 'Quiero reservar mi cupo →',
+    },
+    {
+      name: 'Builder Estratégico',
+      range: [76, 100],
+      desc: 'Tienes bases sólidas para construir soluciones reales. Estás listo para arquitecturas avanzadas, agentes, producción y productos de mayor complejidad.',
+      route: 'Code',
+      routeIcon: '💻',
+      routeBg: 'rgba(74,222,128,0.08)',
+      routeBorder: 'rgba(74,222,128,0.2)',
+      barColor: '#4ade80',
+      cta: 'Quiero entrar al track Code →',
+    },
+  ];
+
+  // ── State ─────────────────────────────────────────────────────────────
+  let currentQ = 0;
+  let answers = new Array(QUESTIONS.length).fill(null);
+  let rName = '', rEmail = '', rPhone = '';
+  let q6PendingNext = false;
+
+  // ── Register ──────────────────────────────────────────────────────────
+  function startQuiz() {
+    const name = document.getElementById('r-name').value.trim();
+    const email = document.getElementById('r-email').value.trim();
+    const code = document.getElementById('r-code').value.trim();
+    const phone = document.getElementById('r-phone').value.trim();
+    const err = document.getElementById('reg-error');
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!name || !emailOk || !code || !phone) {
+      err.classList.add('show');
+      err.textContent = !emailOk && email ? 'Ingresa un correo válido.' : 'Completa todos los campos para continuar.';
+      return;
+    }
+    err.classList.remove('show');
+    rName = name; rEmail = email; rPhone = `${code}${phone}`;
+
+    // Meta Pixel: registro completado
+    if (typeof fbq === 'function') fbq('track', 'CompleteRegistration');
+
+    showPhase('phase-quiz');
+    document.getElementById('progress-wrap').style.display = 'block';
+    renderQuestion(0);
+  }
+
+  // ── Quiz ──────────────────────────────────────────────────────────────
+  function renderQuestion(idx) {
+    const q = QUESTIONS[idx];
+    const total = QUESTIONS.length;
+
+    document.getElementById('q-label').textContent = `PREGUNTA ${idx + 1}`;
+    document.getElementById('q-fraction').textContent = `${idx + 1} / ${total}`;
+    document.getElementById('topbar-right').textContent = `${total - idx - 1} restantes`;
+
+    const progress = (idx / total) * 100;
+    document.getElementById('progress-fill').style.width = progress + '%';
+
+    const qText = document.getElementById('q-text');
+    qText.textContent = q.text;
+
+    const optContainer = document.getElementById('q-options');
+    optContainer.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    q.options.forEach((opt, i) => {
+      const div = document.createElement('div');
+      div.className = 'option' + (answers[idx] === i ? ' selected' : '');
+      div.innerHTML = `<div class="option-letter">${letters[i]}</div><div class="option-text">${opt}</div>`;
+      div.addEventListener('click', () => selectOption(idx, i));
+      optContainer.appendChild(div);
+    });
+
+    const btnNext = document.getElementById('btn-next');
+    btnNext.disabled = answers[idx] === null;
+    btnNext.textContent = idx === QUESTIONS.length - 1 ? 'Ver mi resultado →' : 'Continuar →';
+
+    // Animate in
+    const card = document.getElementById('phase-quiz');
+    card.classList.remove('slide-in');
+    void card.offsetWidth;
+    card.classList.add('slide-in');
+  }
+
+  function selectOption(qIdx, optIdx) {
+    answers[qIdx] = optIdx;
+    document.querySelectorAll('.option').forEach((el, i) => {
+      el.classList.toggle('selected', i === optIdx);
+    });
+    document.getElementById('btn-next').disabled = false;
+  }
+
+  function nextQuestion() {
+    if (answers[currentQ] === null) return;
+
+    const q = QUESTIONS[currentQ];
+
+    // Q6 special feedback
+    if (q.isQ6) {
+      q6PendingNext = true;
+      showQ6Feedback(answers[currentQ]);
+      return;
+    }
+
+    advanceQuestion();
+  }
+
+  function advanceQuestion() {
+    if (currentQ === QUESTIONS.length - 1) {
+      showLoading();
+      return;
+    }
+    currentQ++;
+    renderQuestion(currentQ);
+  }
+
+  // ── Q6 Feedback ───────────────────────────────────────────────────────
+  function showQ6Feedback(answerIdx) {
+    const fb = Q6_FEEDBACK[answerIdx];
+    document.getElementById('fb-emoji').textContent = fb.emoji;
+    document.getElementById('fb-tag').textContent = fb.tag;
+    document.getElementById('fb-headline').textContent = fb.headline;
+    document.getElementById('fb-sub').textContent = fb.sub;
+    document.getElementById('overlay-q6').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeQ6Feedback() {
+    document.getElementById('overlay-q6').classList.remove('show');
+    document.body.style.overflow = '';
+    q6PendingNext = false;
+    advanceQuestion();
+  }
+
+  // ── Loading ───────────────────────────────────────────────────────────
+  function showLoading() {
+    showPhase('phase-loading');
+    document.getElementById('progress-fill').style.width = '95%';
+    document.getElementById('topbar-right').textContent = 'Procesando...';
+
+    const steps = ['ls-1','ls-2','ls-3','ls-4'];
+    steps.forEach((id, i) => {
+      setTimeout(() => {
+        document.getElementById(id).classList.add('active');
+      }, i * 600 + 300);
+    });
+
+    setTimeout(() => {
+      document.getElementById('progress-fill').style.width = '100%';
+      setTimeout(showResult, 400);
+    }, steps.length * 600 + 900);
+  }
+
+  // ── Scoring ───────────────────────────────────────────────────────────
+  function computeScore() {
+    let total = 0;
+    const maxPerQ = 3;
+    answers.forEach((a, i) => {
+      if (a !== null) total += QUESTIONS[i].scores[a];
+    });
+    const maxTotal = QUESTIONS.length * maxPerQ;
+    return Math.round((total / maxTotal) * 100);
+  }
+
+  function getProfile(pct) {
+    return PROFILES.find(p => pct >= p.range[0] && pct <= p.range[1]) || PROFILES[0];
+  }
+
+  // ── Result ────────────────────────────────────────────────────────────
+  function showResult() {
+    const pct = computeScore();
+    const profile = getProfile(pct);
+
+    document.getElementById('r-profile-name').textContent = profile.name;
+    document.getElementById('r-desc').textContent = profile.desc;
+    document.getElementById('r-score-num').textContent = pct + '%';
+    document.getElementById('r-route-icon').textContent = profile.routeIcon;
+    document.getElementById('r-route-name').textContent = profile.route;
+
+    const bar = document.getElementById('r-score-bar');
+    bar.style.background = profile.barColor;
+
+    const routeEl = document.getElementById('r-route');
+    routeEl.style.background = profile.routeBg;
+    routeEl.style.border = `1px solid ${profile.routeBorder}`;
+    routeEl.style.borderRadius = '14px';
+
+    const ctaBtn = document.getElementById('r-cta-btn');
+    ctaBtn.textContent = profile.cta;
+
+    showPhase('phase-result');
+    document.getElementById('topbar-right').textContent = 'Resultado listo';
+
+    // Animate bar after paint
+    setTimeout(() => {
+      bar.style.width = pct + '%';
+    }, 100);
+
+    // Meta Pixel
+    if (typeof fbq === 'function') fbq('track', 'Lead', { value: pct, currency: 'USD' });
+
+    // Send to n8n
+    sendToWebhook(pct, profile);
+  }
+
+  // ── Webhook ───────────────────────────────────────────────────────────
+  function sendToWebhook(pct, profile) {
+    const WEBHOOK = 'https://n8n.lab10.ai/webhook/quiz-builders'; // configurar en n8n
+    const utm = parseUTM();
+    const payload = {
+      name: rName,
+      email: rEmail,
+      whatsapp: rPhone,
+      score: pct,
+      profile: profile.name,
+      route: profile.route,
+      answers: answers,
+      source: 'quiz',
+      submittedAt: new Date().toISOString(),
+      ...utm,
+    };
+    fetch(WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
+  }
+
+  function parseUTM() {
+    const p = new URLSearchParams(window.location.search);
+    return {
+      utm_source: p.get('utm_source') || '',
+      utm_medium: p.get('utm_medium') || '',
+      utm_campaign: p.get('utm_campaign') || '',
+      utm_content: p.get('utm_content') || '',
+      utm_term: p.get('utm_term') || '',
+    };
+  }
+
+  // ── Utils ─────────────────────────────────────────────────────────────
+  function showPhase(id) {
+    document.querySelectorAll('.phase').forEach(el => el.classList.remove('active'));
+    const el = document.getElementById(id);
+    el.classList.add('active', 'fade-in');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    answers = new Array(QUESTIONS.length).fill(null);
+    document.getElementById('progress-fill').style.width = '0%';
+    document.getElementById('topbar-right').textContent = '2 min · 12 preguntas';
+    document.getElementById('progress-wrap').style.display = 'none';
+    showPhase('phase-register');
+  }
+</script>
+</body>
+</html>
